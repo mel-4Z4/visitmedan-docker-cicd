@@ -2,8 +2,7 @@ FROM python:3.11-slim
 
 WORKDIR /app
 
-COPY index.html style.css script.js ./
-COPY img/ ./img/
+COPY index_salah.html style.css script.js img/ /app/
 
 EXPOSE 50023
 
