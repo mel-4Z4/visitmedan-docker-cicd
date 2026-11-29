@@ -1,0 +1,24 @@
+name: CI - Test Docker Build (Port 50023)
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  docker-ci:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ambil kode dari repositori
+        uses: actions/checkout@v4
+
+      - name: Siapkan Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build Docker image untuk port 50023
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: false
+          tags: visitmedan-web:50023
